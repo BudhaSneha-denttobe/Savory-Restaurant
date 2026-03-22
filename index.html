@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savory Restaurant - Authentic Flavors, Memorable Moments</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E63946;
+            --primary-dark: #C1121F;
+            --secondary: #F4A261;
+            --accent: #2A9D8F;
+            --accent-light: #48CAE4;
+            --dark: #1D3557;
+            --gold: #E9C46A;
+            --purple: #9B5DE5;
+            --pink: #F15BB5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+        /* Animated floating shapes */
+        .bg-shapes {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatShape 20s infinite ease-in-out;
+        }
+        .shape1 { width: 100px; height: 100px; background: linear-gradient(135deg, #F4A261, #E9C46A); opacity: 0.4; left: 5%; top: 15%; animation-delay: 0s; }
+        .shape2 { width: 80px; height: 80px; background: linear-gradient(135deg, #E63946, #F15BB5); opacity: 0.35; right: 10%; top: 25%; animation-delay: 2s; }
+        .shape3 { width: 120px; height: 120px; background: linear-gradient(135deg, #2A9D8F, #48CAE4); opacity: 0.3; left: 50%; bottom: 20%; animation-delay: 4s; }
+        .shape4 { width: 60px; height: 60px; background: linear-gradient(135deg, #9B5DE5, #F15BB5); opacity: 0.4; right: 25%; bottom: 30%; animation-delay: 1s; }
+        .shape5 { width: 90px; height: 90px; background: linear-gradient(135deg, #E9C46A, #F4A261); opacity: 0.35; left: 20%; top: 60%; animation-delay: 3s; }
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0,0) rotate(0deg); }
+            25% { transform: translate(30px,-40px) rotate(90deg); }
+            50% { transform: translate(-20px,30px) rotate(180deg); }
+            75% { transform: translate(25px,25px) rotate(270deg); }
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, rgba(255,255,255,0.98), rgba(255,248,240,0.98));
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(230,57,70,0.15);
+            animation: slideDown 0.6s ease-out;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #E63946, #F4A261, #2A9D8F);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            margin-left: 25px;
+            transition: color 0.2s;
+        }
+        nav a:hover { color: var(--primary); }
+        nav .btn-menu {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(230,57,70,0.3) 0%, rgba(29,53,87,0.6) 50%, rgba(42,157,143,0.4) 100%),
+                url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 100px 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 25px rgba(0,0,0,0.4);
+            animation: heroFadeIn 1s ease-out;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: heroFadeIn 1s ease-out 0.2s both;
+        }
+        .hero .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, #E63946, #F15BB5);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(230,57,70,0.5);
+            animation: heroFadeIn 1s ease-out 0.4s both;
+        }
+        .hero .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(230,57,70,0.6);
+        }
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* About */
+        .about {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .about h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #E63946, #2A9D8F);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+        .about p {
+            font-size: 1.1rem;
+            color: #444;
+            line-height: 1.8;
+        }
+
+        /* Specialities */
+        .specialities {
+            background: linear-gradient(135deg, #FFF0F5 0%, #E0F7FA 50%, #FFF8E1 100%);
+            padding: 80px 30px;
+            position: relative;
+            z-index: 1;
+        }
+        .specialities h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #E63946, #9B5DE5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .spec-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .spec-card {
+            background: linear-gradient(145deg, #ffffff, #fafafa);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+        }
+        .spec-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(230,57,70,0.2);
+            border-color: #F4A261;
+        }
+        .spec-card:nth-child(1) { animation: cardSlide 0.6s ease-out both; }
+        .spec-card:nth-child(2) { animation: cardSlide 0.6s ease-out 0.1s both; }
+        .spec-card:nth-child(3) { animation: cardSlide 0.6s ease-out 0.2s both; }
+        .spec-card:nth-child(4) { animation: cardSlide 0.6s ease-out 0.3s both; }
+        @keyframes cardSlide {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .spec-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .spec-card:hover img {
+            transform: scale(1.08);
+        }
+        .spec-card .spec-content {
+            padding: 25px;
+        }
+        .spec-card h3 {
+            color: var(--dark);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        .spec-card p {
+            color: #6c757d;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 80px 30px;
+            position: relative;
+            z-index: 1;
+        }
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #2A9D8F, #9B5DE5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+        }
+        .cta .btn {
+            display: inline-block;
+            padding: 16px 45px;
+            background: linear-gradient(135deg, var(--accent), #9B5DE5);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            margin: 0 10px 10px;
+            transition: all 0.3s ease;
+        }
+        .cta .btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(42,157,143,0.5);
+        }
+        .cta .btn:last-child {
+            background: linear-gradient(135deg, #E63946, #F4A261);
+        }
+        .cta .btn:last-child:hover {
+            box-shadow: 0 12px 35px rgba(230,57,70,0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1D3557, #2d4a6f);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+        <div class="shape shape4"></div>
+        <div class="shape shape5"></div>
+    </div>
+
+    <nav>
+        <span class="logo">Savory Restaurant</span>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="menu.html" class="btn-menu">View Menu</a>
+            <a href="cart.html">Cart</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Savory Restaurant</h1>
+        <p>Experience authentic Indian and international cuisine. Fresh ingredients, traditional recipes, and unforgettable flavors.</p>
+        <a href="menu.html" class="btn">Order Now</a>
+    </section>
+
+    <section class="about">
+        <h2>Welcome to Savory</h2>
+        <p>We are passionate about bringing you the finest food experience. Our chefs blend traditional Indian flavors with modern techniques to create dishes that delight every palate. From sizzling starters to hearty main courses and sweet desserts, every meal is crafted with care and the freshest ingredients. Dine in or order online — we're here to make your meal memorable.</p>
+    </section>
+
+    <section class="specialities">
+        <h2>What We're Special At</h2>
+        <div class="spec-grid">
+            <div class="spec-card">
+                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500" alt="Butter Chicken">
+                <div class="spec-content">
+                    <h3>Butter Chicken</h3>
+                    <p>Our signature dish — tender chicken in a rich, creamy tomato-butter curry. A crowd favorite for over a decade.</p>
+                </div>
+            </div>
+            <div class="spec-card">
+                <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500" alt="Biryani">
+                <div class="spec-content">
+                    <h3>Biryani</h3>
+                    <p>Fragrant basmati rice layered with spiced chicken and saffron. Slow-cooked to perfection in the dum style.</p>
+                </div>
+            </div>
+            <div class="spec-card">
+                <img src="https://cdn.prod.website-files.com/65e2ec4e51f6693a3af9151d/660c625e2a74a3b33b232156_660bbfb1ff9f70ccd45a4d6e_ef61f932-2f50-4902-b3ba-18e9d69b15af.webp" alt="Paneer Tikka">
+                <div class="spec-content">
+                    <h3>Paneer Tikka</h3>
+                    <p>Soft cottage cheese marinated in yogurt and spices, grilled to a smoky finish. Perfect for vegetarians.</p>
+                </div>
+            </div>
+            <div class="spec-card">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500" alt="Gulab Jamun">
+                <div class="spec-content">
+                    <h3>Gulab Jamun</h3>
+                    <p>Soft milk dumplings soaked in rose-scented sugar syrup. The perfect sweet ending to your meal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Ready to Order?</h2>
+        <a href="menu.html" class="btn">View Full Menu</a>
+        <a href="cart.html" class="btn">View Cart</a>
+    </section>
+
+    <footer>
+        Savory Restaurant &copy; 2025 — Fresh food, served with love
+    </footer>
+</body>
+</html>

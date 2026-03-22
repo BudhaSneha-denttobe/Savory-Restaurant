@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Savory Restaurant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E63946;
+            --primary-dark: #C1121F;
+            --accent: #2A9D8F;
+            --dark: #1D3557;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFF5F5 0%, #E8F4F8 100%);
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .cart-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        nav {
+            margin-bottom: 30px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        nav a:hover { color: var(--primary); }
+
+        .cart-box {
+            background: white;
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 2px solid rgba(42,157,143,0.2);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 25px;
+        }
+
+        .cart-items {
+            min-height: 150px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item:last-child { border-bottom: none; }
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        .cart-item-info { flex: 1; }
+        .cart-item-name { font-weight: 600; color: var(--dark); font-size: 1.1rem; }
+        .cart-item-price { color: var(--accent); font-weight: 700; font-size: 1.1rem; margin-top: 4px; }
+        .btn-remove {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .btn-remove:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(231,76,60,0.4);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: #95a5a6;
+        }
+        .empty-cart .icon { font-size: 4rem; margin-bottom: 15px; opacity: 0.5; }
+        .empty-cart a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 12px;
+        }
+
+        .cart-total {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 3px solid var(--accent);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            justify-content: space-between;
+        }
+        .cart-total span:last-child { color: var(--accent); font-size: 1.6rem; }
+
+        .btn-place-order {
+            width: 100%;
+            margin-top: 20px;
+            padding: 18px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2A9D8F, #1d7a6e);
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.2s;
+        }
+        .btn-place-order:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(42,157,143,0.4);
+        }
+        .btn-place-order:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .order-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .order-modal.show { display: flex; }
+        .order-modal-content {
+            background: white;
+            padding: 45px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .order-modal-content .success-icon { font-size: 4rem; margin-bottom: 15px; }
+        .order-modal-content h3 { color: var(--dark); margin-bottom: 10px; font-size: 1.5rem; }
+        .order-modal-content p { color: #6c757d; margin-bottom: 25px; }
+        .order-modal-content .btn-close {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-container">
+        <nav>
+            <a href="index.html">← Home</a> &nbsp;|&nbsp;
+            <a href="menu.html">Back to Menu</a>
+        </nav>
+
+        <div class="cart-box">
+            <h1>Your Cart</h1>
+            <div class="cart-items" id="cart-items"></div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <button class="btn-place-order" id="btn-place-order" onclick="placeOrder()">Place Order</button>
+        </div>
+    </div>
+
+    <div class="order-modal" id="order-modal">
+        <div class="order-modal-content">
+            <div class="success-icon">✅</div>
+            <h3>Order Placed!</h3>
+            <p>Thank you for your order. Your food will be ready soon.</p>
+            <button class="btn-close" onclick="closeOrderModal()">Done</button>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'savory_restaurant_cart';
+        let cart = [];
+
+        function loadCart() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                cart = saved ? JSON.parse(saved) : [];
+            } catch (e) {
+                cart = [];
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            renderCart();
+        }
+
+        function renderCart() {
+            const el = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const btn = document.getElementById('btn-place-order');
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+            if (cart.length === 0) {
+                el.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="icon">🛒</div>
+                        Your cart is empty.<br>Add items from the menu!
+                        <a href="menu.html">View Menu</a>
+                    </div>
+                `;
+            } else {
+                el.innerHTML = cart.map((item, idx) => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/70x70/2A9D8F/white?text=+'">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">₹${item.price}</div>
+                        </div>
+                        <button class="btn-remove" onclick="removeFromCart(${idx})">Remove</button>
+                    </div>
+                `).join('');
+            }
+
+            totalEl.textContent = `₹${total}`;
+            btn.disabled = cart.length === 0;
+        }
+
+        function placeOrder() {
+            if (cart.length === 0) {
+                alert('Please add items to your cart before placing an order.');
+                return;
+            }
+            document.getElementById('order-modal').classList.add('show');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.remove('show');
+            cart = [];
+            saveCart();
+            renderCart();
+        }
+
+        loadCart();
+        renderCart();
+    </script>
+</body>
+</html>
